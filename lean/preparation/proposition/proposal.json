@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple, and undirected.",
+      "id": "finite-simple-undirected",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subcubic graph has maximum degree at most $3$.",
+      "id": "subcubic-degree",
+      "lean_fragment": "(∀ v, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $1$-saturated if each vertex of degree $3$ has at most one neighbor of degree $3$.",
+      "id": "one-saturation",
+      "lean_fragment": "(∀ v, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth $g(v)$ of a vertex $v$ is the length of a shortest cycle containing $v$, or $\\infty$ if there is no such cycle. The equality $g_3(G)=3$, where $g_3(G)$ is the maximum local girth over the degree-three vertices, means that at least one degree-three vertex exists and every degree-three vertex lies on a triangle.",
+      "id": "local-girth-three",
+      "lean_fragment": "(∃ v, G.degree v = 3) →\n    (∀ v, G.degree v = 3 →\n      ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every finite $1$-saturated subcubic graph $G$ with $g_3(G)=3$ $(2,2,2,2,4)$-packing colorable? In other words, does every such graph admit a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any two distinct vertices of the same color have distance greater than $2$ for each of the first four colors and greater than $4$ for the fifth color? The color classes are labeled and may be empty.",
+      "id": "packing-colors-and-thresholds",
+      "lean_fragment": "∃ c : V → Fin 5,\n      ∀ u v, u ≠ v → c u = c v →\n        (if c u = 4 then (4 : ℕ∞) else (2 : ℕ∞)) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance between vertices in distinct components is $\\infty$.",
+      "id": "distance-across-components",
+      "lean_fragment": "(if c u = 4 then (4 : ℕ∞) else (2 : ℕ∞)) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a1f32c4cb0c040fa5041439f0440afbb3e39650",
+  "reading": {
+    "en": {
+      "contribution": "The target states this precise strengthening for every finite one-saturated subcubic graph whose degree-three vertices have maximum local girth three. It distinguishes the five labels and uses shortest-path distance for their packing constraints.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed the third question of Problem One in their 2026 preprint. Their Theorem One gives the same first four thresholds with a smaller fifth threshold. Their Proposition Three gives an obstruction to using only the four classes with threshold two.",
+      "motivation": "The authors proved a five-color packing in which the first four colors require pairwise distances greater than two and the fifth requires distances greater than three. They ask whether the fifth requirement can always be strengthened to distances greater than four.",
+      "statement": "Is every finite $1$-saturated subcubic graph $G$ with $g_3(G)=3$ $(2,2,2,2,4)$-packing colorable? In other words, does every such graph admit a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any two distinct vertices of the same color have distance greater than $2$ for each of the first four colors and greater than $4$ for the fifth color? The color classes are labeled and may be empty.",
+      "title": "Five-color packing of one-saturated subcubic graphs with local girth three"
+    },
+    "zh": {
+      "contribution": "形式陈述覆盖全部满足三度顶点最大局部围长为三的有限一饱和次三次图。染色区分五个颜色标签，同色的不同顶点按原图中的最短路距离接受相应限制。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在二〇二六年预印本的问题一中提出第三问。两人的定理一给出了相同的前四个距离阈值和较小的第五个阈值。两人的命题三给出了仅用四个阈值为二的颜色类时的障碍。",
+      "motivation": "原作者已经证明可以使用五种颜色，使前四种颜色各自的同色点距离大于二，第五种颜色的同色点距离大于三。此问考察第五种颜色的距离是否总能提高到大于四。",
+      "statement": "每个满足 $g_3(G)=3$ 的有限 $1$-饱和次三次图 $G$ 都能作 $(2,2,2,2,4)$-填充染色吗？也就是说，每个这样的图是否都存在一个染色 $c:V(G)\\to\\{1,2,3,4,5\\}$，使前四种颜色的每个颜色类中任意两个不同顶点的距离都大于 $2$，且第五个颜色类中任意两个不同顶点的距离都大于 $4$？各颜色类有各自的标签，并允许为空。",
+      "title": "局部围长为三的一饱和次三次图的五色填充染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-104938-85ED-OneSaturatedSubcubicPackingWithFourTwosAndOneFour",
+  "review_scope": {
+    "boundary_cases": "The girth equality requires a degree-three vertex and excludes a degree-three vertex outside all triangles. Disconnected input graphs and unused color labels are permitted. Equality with a threshold fails the strict distance test.",
+    "correspondence": {
+      "conclusion": "For every graph with these hypotheses, there exists a five-label coloring with strict same-color distance cutoffs of two for the first four labels and four for the fifth.",
+      "correspondence": "The Lean graph binders give the finite graph domain. Its four antecedents give the degree bound, the saturation bound and both parts of the girth equality. Its existential coloring and pairwise extended-distance comparison give the affirmative proposition in the question.",
+      "definitions": "Use finite simple undirected graphs, the explicit upper bound on degree-three neighbors, the displayed maximum of local girths, and the indexed distance definition of packing colorability.",
+      "hypotheses": "Require degree at most three, at most one degree-three neighbor per degree-three vertex, at least one degree-three vertex, and a triangle through each degree-three vertex.",
+      "reviewer": "site-review-02koyFmi4nDqQTL7OXHT41rFFhKDL6LT0Rj-lbClqbk",
+      "scope": "The third question is a separately posed claim within Problem One. Theorem One permits a smaller fifth threshold, and Proposition Three concerns a four-label sequence. The printed Conjecture Three concerns a separate graph class and three-label conclusion.",
+      "source_statement": "The primary source is El Zein and Mortada, Section Five, Problem One on PDF page twenty-five of arXiv version one. Its third question names the five entries two, two, two, two and four."
+    },
+    "dependencies": "The target imports Mathlib. It uses finite types, simple graphs, natural degree, filtered finite neighbor sets, the five-element finite type and extended graph distance without importing a solution.",
+    "domains": "The input vertex and edge sets describe a finite simple undirected graph. Its coloring takes values in five indexed labels, and distance takes values in the extended nonnegative integers.",
+    "nonvacuity": "A triangle with a pendant leaf attached to each of two distinct vertices has two degree-three vertices on a triangle, with one degree-three neighbor each. This gives a graph in the hypothesis class.",
+    "preparer": "site-publication-4a1f32c4cb0c040fa5041439f0440afbb3e39650",
+    "reviewer": "site-review-02koyFmi4nDqQTL7OXHT41rFFhKDL6LT0Rj-lbClqbk",
+    "source_sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8",
+    "target_digest": "529dcdcfad37631535f7d1926d1817bf2b42848548f6b92f968346bfb9d9f79c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, page twenty-five, Problem One, third question",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada jointly posed the question. Their Theorem One gives the weaker bound with distance greater than three in the fifth color class.",
+    "revision": "4a1f32c4cb0c040fa5041439f0440afbb3e39650",
+    "sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8"
+  },
+  "source_digest": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8",
+  "sources": {
+    "README.md": {
+      "sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v, G.degree v ≤ 3) →\n    (∀ v, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 1) →\n    (∃ v, G.degree v = 3) →\n    (∀ v, G.degree v = 3 →\n      ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v) →\n    ∃ c : V → Fin 5,\n      ∀ u v, u ≠ v → c u = c v →\n        (if c u = 4 then (4 : ℕ∞) else (2 : ℕ∞)) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "529dcdcfad37631535f7d1926d1817bf2b42848548f6b92f968346bfb9d9f79c"
+  },
+  "target_id": "proposition"
+}
