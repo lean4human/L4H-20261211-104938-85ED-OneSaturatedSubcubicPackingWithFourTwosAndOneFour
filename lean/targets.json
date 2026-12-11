@@ -24,6 +24,30 @@
           "value": "确定在题设的一饱和次三次图类中，能否总用五种颜色完成填充染色，使第五个颜色类内任意两个不同顶点的距离大于四，同时使前四个颜色类各自满足距离大于二。"
         }
       },
+      "review": {
+        "boundary_cases": "The girth equality requires a degree-three vertex and excludes a degree-three vertex outside all triangles. Disconnected input graphs and unused color labels are permitted. Equality with a threshold fails the strict distance test.",
+        "correspondence": {
+          "conclusion": "For every graph with these hypotheses, there exists a five-label coloring with strict same-color distance cutoffs of two for the first four labels and four for the fifth.",
+          "correspondence": "The Lean graph binders give the finite graph domain. Its four antecedents give the degree bound, the saturation bound and both parts of the girth equality. Its existential coloring and pairwise extended-distance comparison give the affirmative proposition in the question.",
+          "definitions": "Use finite simple undirected graphs, the explicit upper bound on degree-three neighbors, the displayed maximum of local girths, and the indexed distance definition of packing colorability.",
+          "hypotheses": "Require degree at most three, at most one degree-three neighbor per degree-three vertex, at least one degree-three vertex, and a triangle through each degree-three vertex.",
+          "reviewer": "site-review-02koyFmi4nDqQTL7OXHT41rFFhKDL6LT0Rj-lbClqbk",
+          "scope": "The third question is a separately posed claim within Problem One. Theorem One permits a smaller fifth threshold, and Proposition Three concerns a four-label sequence. The printed Conjecture Three concerns a separate graph class and three-label conclusion.",
+          "source_statement": "The primary source is El Zein and Mortada, Section Five, Problem One on PDF page twenty-five of arXiv version one. Its third question names the five entries two, two, two, two and four."
+        },
+        "dependencies": "The target imports Mathlib. It uses finite types, simple graphs, natural degree, filtered finite neighbor sets, the five-element finite type and extended graph distance without importing a solution.",
+        "domains": "The input vertex and edge sets describe a finite simple undirected graph. Its coloring takes values in five indexed labels, and distance takes values in the extended nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "dd850cf4faec8c517699a07ff36b13f3719b2c8abec19bb94767edaacde2b9af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "418c6c6c9920d6f8297b0c2cb4ac503bb9ca6423b646ef0307930d2a4c867071"
+        },
+        "nonvacuity": "A triangle with a pendant leaf attached to each of two distinct vertices has two degree-three vertices on a triangle, with one degree-three neighbor each. This gives a graph in the hypothesis class.",
+        "preparer": "site-publication-4a1f32c4cb0c040fa5041439f0440afbb3e39650",
+        "reviewer": "site-review-02koyFmi4nDqQTL7OXHT41rFFhKDL6LT0Rj-lbClqbk",
+        "source_sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8",
+        "target_digest": "529dcdcfad37631535f7d1926d1817bf2b42848548f6b92f968346bfb9d9f79c"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "4a1f32c4cb0c040fa5041439f0440afbb3e39650",
         "sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "529dcdcfad37631535f7d1926d1817bf2b42848548f6b92f968346bfb9d9f79c"
     }
   }
