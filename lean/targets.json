@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-104938-85ED-OneSaturatedSubcubicPackingWithFourTwosAndOneFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every finite $1$-saturated subcubic graph $G$ with $g_3(G)=3$ $(2,2,2,2,4)$-packing colorable? In other words, does every such graph admit a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any two distinct vertices of the same color have distance greater than $2$ for each of the first four colors and greater than $4$ for the fifth color? The color classes are labeled and may be empty.",
+          "title": "Five-color packing of one-saturated subcubic graphs with local girth three",
+          "value": "Determine whether the fifth class in a five-color packing can always be required to have pairwise distance greater than four, while the first four have pairwise distance greater than two, for the class of one-saturated subcubic graphs specified in the question."
+        },
+        "zh": {
+          "statement": "每个满足 $g_3(G)=3$ 的有限 $1$-饱和次三次图 $G$ 都能作 $(2,2,2,2,4)$-填充染色吗？也就是说，每个这样的图是否都存在一个染色 $c:V(G)\\to\\{1,2,3,4,5\\}$，使前四种颜色的每个颜色类中任意两个不同顶点的距离都大于 $2$，且第五个颜色类中任意两个不同顶点的距离都大于 $4$？各颜色类有各自的标签，并允许为空。",
+          "title": "局部围长为三的一饱和次三次图的五色填充染色",
+          "value": "确定在题设的一饱和次三次图类中，能否总用五种颜色完成填充染色，使第五个颜色类内任意两个不同顶点的距离大于四，同时使前四个颜色类各自满足距离大于二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, page twenty-five, Problem One, third question",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada jointly posed the question. Their Theorem One gives the weaker bound with distance greater than three in the fifth color class.",
+        "revision": "4a1f32c4cb0c040fa5041439f0440afbb3e39650",
+        "sha256": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8"
+      },
+      "state": "preparing",
+      "target_digest": "529dcdcfad37631535f7d1926d1817bf2b42848548f6b92f968346bfb9d9f79c"
+    }
+  }
 }
