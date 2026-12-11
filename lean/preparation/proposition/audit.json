@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs and isolated vertices are allowed. The later girth hypotheses exclude graphs with no degree-three vertices.",
+      "clause": "finite-simple-undirected",
+      "conclusion": "The existential packing coloring is sought on the full vertex set of each qualifying graph.",
+      "definitions": "Finite enumeration comes from the Fintype instance. SimpleGraph has symmetric adjacency and forbids loops and multiple edges.",
+      "dependencies": "Decidable equality and adjacency support Mathlib finite neighbor sets. Both are available on finite graphs and add no graph-theoretic restriction.",
+      "hypotheses": "Finiteness, simplicity and undirectedness are encoded in the domain. Subcubic degree and the two local restrictions are separate hypotheses.",
+      "nonvacuity": "A triangle with leaves attached to two distinct triangle vertices gives a simple finite undirected graph in the quantified class.",
+      "quantifiers": "The outer universal binders range over every finite vertex type and every simple graph on it.",
+      "scope_and_credit": "The domain comes from the first sentence of Section One on PDF page two of the El Zein and Mortada preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero, one and two remain admissible. At least one vertex attains degree three by the separate local-girth condition.",
+      "clause": "subcubic-degree",
+      "conclusion": "This hypothesis limits the graphs for which a packing must exist. The packing constraint itself is stated separately.",
+      "definitions": "The Lean degree of a vertex counts its neighbors. A pointwise upper bound of three is equivalent to the paper’s maximum-degree bound.",
+      "dependencies": "Degree is computed in the whole SimpleGraph on the finite vertex type, with adjacency decidable.",
+      "hypotheses": "All vertices have degree at most three, including any vertices in components containing no degree-three vertex.",
+      "nonvacuity": "In the triangle with two pendant leaves on distinct vertices, the degrees are three, three, two, one and one.",
+      "quantifiers": "The degree bound is universally quantified over vertices of the given graph.",
+      "scope_and_credit": "This clause follows the original definition of subcubic graphs in Section One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or one degree-three neighbor is permitted. The page-two paraphrase in terms of degree-two neighbors presupposes the absence of degree-one neighbors at the vertex.",
+      "clause": "one-saturation",
+      "conclusion": "The bound is an antecedent for the packing claim. It does not impose a restriction on the color assigned to any individual vertex.",
+      "definitions": "The filtered neighbor finset contains exactly those neighbors whose degree is three. Its cardinality implements the source count.",
+      "dependencies": "The filter tests degree in the original graph, and the same adjacency supplies the neighbor finset.",
+      "hypotheses": "At most one degree-three neighbor is allowed. The explicit saturation definition in the abstract and on page two governs this condition.",
+      "nonvacuity": "The two degree-three vertices of the triangle with two pendant leaves each have one degree-three neighbor and one degree-two neighbor.",
+      "quantifiers": "Every degree-three vertex is subject to the same upper bound on its own degree-three neighbors.",
+      "scope_and_credit": "The paper’s abstract, page-two definition and Problem One on page twenty-five specify saturation in the sense used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive equality to three excludes an empty maximum and also excludes a degree-three vertex without a cycle or whose shortest cycle has length above three.",
+      "clause": "local-girth-three",
+      "conclusion": "The triangle conditions implement the paper’s explicit equality hypothesis for the graph that must receive the coloring.",
+      "definitions": "A cycle through a vertex of a simple graph has length at least three. The three adjacencies give pairwise distinct vertices because the graph has no loops.",
+      "dependencies": "The graph’s own symmetric, irreflexive adjacency suffices. No separate cycle or extended-maximum implementation is needed.",
+      "hypotheses": "On the finite nonempty set of degree-three vertices, the displayed maximum in the paper equals three just when every local girth equals three.",
+      "nonvacuity": "The two vertices of degree three in the triangle with two pendant leaves both lie on its triangle.",
+      "quantifiers": "The target separately requires a degree-three vertex and, for each such vertex, two witnesses adjacent in a triangle through that vertex.",
+      "scope_and_credit": "The displayed maximum on page three and the arbitrary degree-three vertex in the proof of Theorem One on page six establish the intended reading of the local-girth prose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton and empty fibers impose no same-color pair condition. A pair at exactly its threshold fails the required inequality.",
+      "clause": "packing-colors-and-thresholds",
+      "conclusion": "Each of the first four labels has threshold two and the fifth has threshold four. The inequality is strict in both branches.",
+      "definitions": "The five fibers of the coloring are the indexed packing classes. Lean labels zero through four correspond to manuscript labels one through five.",
+      "dependencies": "Fin five provides the distinct labels even for equal thresholds. Mathlib extended distance provides the shortest-path metric for the comparisons.",
+      "hypotheses": "The required distance comparison is conditional on vertex inequality and color equality. Distances are measured in the original graph.",
+      "nonvacuity": "The triangle with two pendant leaves qualifies and has five vertices, so it admits a coloring by distinct labels. The universal question still ranges over arbitrary finite sizes.",
+      "quantifiers": "A coloring is existentially chosen for each qualifying graph. Its constraint applies to every pair of distinct vertices assigned equal labels.",
+      "scope_and_credit": "Problem One on page twenty-five explicitly poses this third question. Section One defines indexed packing, and Theorem One supplies the bound with fifth threshold three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Within a connected component a pair at threshold distance violates the restriction. Across components both strict comparisons hold.",
+      "clause": "distance-across-components",
+      "conclusion": "Reuse of a label across two components automatically meets the threshold because each threshold is finite.",
+      "definitions": "Mathlib extended graph distance is the length of a shortest path when a path exists and infinity between unreachable vertices.",
+      "dependencies": "The cutoffs and the graph edist have the same extended-natural type, so infinity has its usual order relation to each cutoff.",
+      "hypotheses": "The source domain has no connectivity condition. Page six works componentwise by taking connectedness without loss of generality.",
+      "nonvacuity": "Adding an isolated vertex to the triangle with two pendant leaves leaves the degree-three conditions intact and yields cross-component pairs.",
+      "quantifiers": "All distinct same-label pairs are tested, including pairs in different components of the graph.",
+      "scope_and_credit": "This implements the graph distance in the packing definition on page two and the treatment of disconnected graphs on page six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "418c6c6c9920d6f8297b0c2cb4ac503bb9ca6423b646ef0307930d2a4c867071",
+  "repository": "lean4human/L4H-20261211-104938-85ED-OneSaturatedSubcubicPackingWithFourTwosAndOneFour",
+  "reviewer_operation": "site-review-02koyFmi4nDqQTL7OXHT41rFFhKDL6LT0Rj-lbClqbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first page of the preprint identifies the authors and saturation condition. Page two gives finite simple undirected graphs, the degree bound, the saturation definition and strict indexed packing distances. Page three gives local girth and its displayed maximum over degree-three vertices. The two Lean girth antecedents are precisely the nonempty-domain and triangle conditions of equality to three. Page twenty-five poses the five-label sequence as the third question of Problem One. All hypotheses and the affirmative existence direction are present in the frozen text and target. The weaker theorem and the neighboring open questions are separate statements.",
+  "source_digest": "a13bcabf0778b30531de93084905c4cc6ffd2af16ec1d366f189bdbd9afa2cd8",
+  "target_id": "proposition"
+}
